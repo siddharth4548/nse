@@ -1,4 +1,4 @@
-# OrderFlow — Event-Driven Paper-Trading Exchange
+# NSE — Event-Driven Paper-Trading Exchange
 
 An event-driven **paper-trading exchange** written in **Go**, built on **Apache Kafka (KRaft)** and **PostgreSQL**, with a real-time **React + TypeScript** trading dashboard.
 Users trade virtual money (`$100,000.00` initial balance). A deterministic price-time-priority matching engine pairs orders, a transactional outbox and idempotent double-entry ledger settle trades with **exactly-once effects**, and a WebSocket hub streams L2 order book snapshots/deltas, executions, and OHLCV candlesticks to the browser.
