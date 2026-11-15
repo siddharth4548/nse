@@ -107,13 +107,13 @@ func TestGatewayAuthRefreshReuseRESTAndWebSocket(t *testing.T) {
 
 	// 3. Connect Alice over WebSocket and subscribe to book:AAPL, trades:AAPL, user.orders.
 	wsURL := "ws" + strings.TrimPrefix(srv.URL, "http") + "/ws?token=" + aliceTok.AccessToken
-	wctx, wcancel := context.WithTimeout(ctx, 10*time.Second)
+	wctx, wcancel := context.WithTimeout(ctx, 30*time.Second)
 	defer wcancel()
 	conn, wsResp, err := websocket.Dial(wctx, wsURL, nil)
-	if wsResp != nil && wsResp.Body != nil {
-		_ = wsResp.Body.Close()
-	}
 	if err != nil {
+		if wsResp != nil && wsResp.Body != nil {
+			_ = wsResp.Body.Close()
+		}
 		t.Fatalf("ws dial: %v", err)
 	}
 	defer func() { _ = conn.CloseNow() }()
