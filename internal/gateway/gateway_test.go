@@ -67,7 +67,7 @@ func TestGatewayAuthRefreshReuseRESTAndWebSocket(t *testing.T) {
 		if err != nil {
 			t.Fatalf("register %s: %v", email, err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		if resp.StatusCode != http.StatusCreated {
 			b, _ := io.ReadAll(resp.Body)
 			t.Fatalf("register status %d: %s", resp.StatusCode, b)
@@ -109,7 +109,10 @@ func TestGatewayAuthRefreshReuseRESTAndWebSocket(t *testing.T) {
 	wsURL := "ws" + strings.TrimPrefix(srv.URL, "http") + "/ws?token=" + aliceTok.AccessToken
 	wctx, wcancel := context.WithTimeout(ctx, 10*time.Second)
 	defer wcancel()
-	conn, _, err := websocket.Dial(wctx, wsURL, nil)
+	conn, wsResp, err := websocket.Dial(wctx, wsURL, nil)
+	if wsResp != nil && wsResp.Body != nil {
+		_ = wsResp.Body.Close()
+	}
 	if err != nil {
 		t.Fatalf("ws dial: %v", err)
 	}
@@ -142,7 +145,7 @@ func TestGatewayAuthRefreshReuseRESTAndWebSocket(t *testing.T) {
 	}
 
 	// 4. Seed Bob with 50 AAPL shares, place Bob's sell order and Alice's buy order.
-	authReq := func(method, path, token, idem string, body any) (*http.Response, []byte) {
+	authReq := func(method, path, token, idem string, body any) (int, []byte) {
 		var rdr io.Reader
 		if body != nil {
 			b, _ := json.Marshal(body)
@@ -158,30 +161,30 @@ func TestGatewayAuthRefreshReuseRESTAndWebSocket(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		out, _ := io.ReadAll(resp.Body)
-		return resp, out
+		return resp.StatusCode, out
 	}
 
-	resp, _ := authReq(http.MethodPost, "/api/v1/portfolio/seed", bobTok.AccessToken, "", map[string]any{
+	status, _ := authReq(http.MethodPost, "/api/v1/portfolio/seed", bobTok.AccessToken, "", map[string]any{
 		"symbol": "AAPL", "shares": 50,
 	})
-	if resp.StatusCode != http.StatusOK {
-		t.Fatalf("seed status %d", resp.StatusCode)
+	if status != http.StatusOK {
+		t.Fatalf("seed status %d", status)
 	}
 
-	resp, body := authReq(http.MethodPost, "/api/v1/orders", bobTok.AccessToken, "bob-s1", map[string]any{
+	status, body := authReq(http.MethodPost, "/api/v1/orders", bobTok.AccessToken, "bob-s1", map[string]any{
 		"symbol": "AAPL", "side": "SELL", "type": "LIMIT", "price": 18900, "qty": 10,
 	})
-	if resp.StatusCode != http.StatusAccepted {
-		t.Fatalf("bob order %d: %s", resp.StatusCode, body)
+	if status != http.StatusAccepted {
+		t.Fatalf("bob order %d: %s", status, body)
 	}
 
-	resp, body = authReq(http.MethodPost, "/api/v1/orders", aliceTok.AccessToken, "alice-b1", map[string]any{
+	status, body = authReq(http.MethodPost, "/api/v1/orders", aliceTok.AccessToken, "alice-b1", map[string]any{
 		"symbol": "AAPL", "side": "BUY", "type": "LIMIT", "price": 18900, "qty": 6,
 	})
-	if resp.StatusCode != http.StatusAccepted {
-		t.Fatalf("alice order %d: %s", resp.StatusCode, body)
+	if status != http.StatusAccepted {
+		t.Fatalf("alice order %d: %s", status, body)
 	}
 
 	// Run outbox -> matching engine -> ledger + gateway fanout + marketdata.
@@ -233,23 +236,23 @@ func TestGatewayAuthRefreshReuseRESTAndWebSocket(t *testing.T) {
 	}
 
 	// 6. Verify REST endpoints: /book/AAPL, /portfolio, /trades, /candles/AAPL.
-	resp, body = authReq(http.MethodGet, "/api/v1/book/AAPL?depth=5", aliceTok.AccessToken, "", nil)
-	if resp.StatusCode != http.StatusOK || !strings.Contains(string(body), `"qty":4`) {
-		t.Fatalf("expected 4 resting ask shares on book, got %d: %s", resp.StatusCode, body)
+	status, body = authReq(http.MethodGet, "/api/v1/book/AAPL?depth=5", aliceTok.AccessToken, "", nil)
+	if status != http.StatusOK || !strings.Contains(string(body), `"qty":4`) {
+		t.Fatalf("expected 4 resting ask shares on book, got %d: %s", status, body)
 	}
 
-	resp, body = authReq(http.MethodGet, "/api/v1/portfolio", aliceTok.AccessToken, "", nil)
-	if resp.StatusCode != http.StatusOK || !strings.Contains(string(body), `"symbol":"AAPL"`) {
-		t.Fatalf("portfolio %d: %s", resp.StatusCode, body)
+	status, body = authReq(http.MethodGet, "/api/v1/portfolio", aliceTok.AccessToken, "", nil)
+	if status != http.StatusOK || !strings.Contains(string(body), `"symbol":"AAPL"`) {
+		t.Fatalf("portfolio %d: %s", status, body)
 	}
 
-	resp, body = authReq(http.MethodGet, "/api/v1/trades?symbol=AAPL", aliceTok.AccessToken, "", nil)
-	if resp.StatusCode != http.StatusOK || !strings.Contains(string(body), `"price":18900`) {
-		t.Fatalf("trades %d: %s", resp.StatusCode, body)
+	status, body = authReq(http.MethodGet, "/api/v1/trades?symbol=AAPL", aliceTok.AccessToken, "", nil)
+	if status != http.StatusOK || !strings.Contains(string(body), `"price":18900`) {
+		t.Fatalf("trades %d: %s", status, body)
 	}
 
-	resp, body = authReq(http.MethodGet, "/api/v1/candles/AAPL?interval=1m&limit=10", aliceTok.AccessToken, "", nil)
-	if resp.StatusCode != http.StatusOK || !strings.Contains(string(body), `"candles"`) {
-		t.Fatalf("candles %d: %s", resp.StatusCode, body)
+	status, body = authReq(http.MethodGet, "/api/v1/candles/AAPL?interval=1m&limit=10", aliceTok.AccessToken, "", nil)
+	if status != http.StatusOK || !strings.Contains(string(body), `"candles"`) {
+		t.Fatalf("candles %d: %s", status, body)
 	}
 }

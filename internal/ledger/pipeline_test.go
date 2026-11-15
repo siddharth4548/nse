@@ -99,7 +99,7 @@ func TestEndToEndOrderOutboxEngineLedger(t *testing.T) {
 	ledgerSvc := ledger.NewService(pool, nil, silentLog)
 
 	// 1. Bob places a resting SELL LIMIT for 10 AAPL @ $185.00 (18500 cents) over HTTP.
-	placeHTTP := func(uid uuid.UUID, idemKey string, body map[string]any) (*http.Response, []byte) {
+	placeHTTP := func(uid uuid.UUID, idemKey string, body map[string]any) (int, []byte) {
 		raw, _ := json.Marshal(body)
 		req, _ := http.NewRequest(http.MethodPost, srv.URL+"/api/v1/orders", bytes.NewReader(raw))
 		req.Header.Set("Content-Type", "application/json")
@@ -109,52 +109,52 @@ func TestEndToEndOrderOutboxEngineLedger(t *testing.T) {
 		if err != nil {
 			t.Fatalf("http post: %v", err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		b, _ := io.ReadAll(resp.Body)
-		return resp, b
+		return resp.StatusCode, b
 	}
 
-	resp, body := placeHTTP(bob, "bob-sell-1", map[string]any{
+	status, body := placeHTTP(bob, "bob-sell-1", map[string]any{
 		"symbol": "AAPL", "side": "SELL", "type": "LIMIT", "price": 18500, "qty": 10,
 	})
-	if resp.StatusCode != http.StatusAccepted {
-		t.Fatalf("bob sell status=%d body=%s", resp.StatusCode, body)
+	if status != http.StatusAccepted {
+		t.Fatalf("bob sell status=%d body=%s", status, body)
 	}
 	var bobOrder order.Order
 	_ = json.Unmarshal(body, &bobOrder)
 
 	// Idempotent replay with identical key + body -> 200 OK, same order ID.
-	respReplay, bodyReplay := placeHTTP(bob, "bob-sell-1", map[string]any{
+	statusReplay, bodyReplay := placeHTTP(bob, "bob-sell-1", map[string]any{
 		"symbol": "AAPL", "side": "SELL", "type": "LIMIT", "price": 18500, "qty": 10,
 	})
-	if respReplay.StatusCode != http.StatusOK {
-		t.Fatalf("expected 200 on idempotent replay, got %d: %s", respReplay.StatusCode, bodyReplay)
+	if statusReplay != http.StatusOK {
+		t.Fatalf("expected 200 on idempotent replay, got %d: %s", statusReplay, bodyReplay)
 	}
 
 	// Idempotency conflict: same key, different qty -> 409 Conflict RFC 7807.
-	respConflict, _ := placeHTTP(bob, "bob-sell-1", map[string]any{
+	statusConflict, _ := placeHTTP(bob, "bob-sell-1", map[string]any{
 		"symbol": "AAPL", "side": "SELL", "type": "LIMIT", "price": 18500, "qty": 20,
 	})
-	if respConflict.StatusCode != http.StatusConflict {
-		t.Fatalf("expected 409 on idempotency conflict, got %d", respConflict.StatusCode)
+	if statusConflict != http.StatusConflict {
+		t.Fatalf("expected 409 on idempotency conflict, got %d", statusConflict)
 	}
 
 	// Insufficient funds check -> 422 Unprocessable Entity.
-	respInsuff, _ := placeHTTP(alice, "alice-too-big", map[string]any{
+	statusInsuff, _ := placeHTTP(alice, "alice-too-big", map[string]any{
 		"symbol": "AAPL", "side": "BUY", "type": "LIMIT", "price": 20000, "qty": 500,
 	})
-	if respInsuff.StatusCode != http.StatusUnprocessableEntity {
-		t.Fatalf("expected 422 on insufficient funds, got %d", respInsuff.StatusCode)
+	if statusInsuff != http.StatusUnprocessableEntity {
+		t.Fatalf("expected 422 on insufficient funds, got %d", statusInsuff)
 	}
 
 	// 2. Alice places an aggressive BUY LIMIT for 10 AAPL @ $190.00 (19000 cents).
 	// Should match at Bob's resting price of $185.00 (18500 cents), giving Alice
 	// $5.00/share ($50.00 = 5000 cents) price improvement!
-	resp, body = placeHTTP(alice, "alice-buy-1", map[string]any{
+	status, body = placeHTTP(alice, "alice-buy-1", map[string]any{
 		"symbol": "AAPL", "side": "BUY", "type": "LIMIT", "price": 19000, "qty": 10,
 	})
-	if resp.StatusCode != http.StatusAccepted {
-		t.Fatalf("alice buy status=%d body=%s", resp.StatusCode, body)
+	if status != http.StatusAccepted {
+		t.Fatalf("alice buy status=%d body=%s", status, body)
 	}
 	var aliceOrder order.Order
 	_ = json.Unmarshal(body, &aliceOrder)
@@ -550,7 +550,7 @@ func TestOrderReplaceEndToEnd(t *testing.T) {
 	proc := matching.NewProcessor(engineBus, matching.PGSnapshotStore{Pool: pool}, silentLog)
 	ledgerSvc := ledger.NewService(pool, nil, silentLog)
 
-	placeHTTP := func(uid uuid.UUID, idemKey string, body map[string]any) (*http.Response, []byte) {
+	placeHTTP := func(uid uuid.UUID, idemKey string, body map[string]any) (int, []byte) {
 		raw, _ := json.Marshal(body)
 		req, _ := http.NewRequest(http.MethodPost, srv.URL+"/api/v1/orders", bytes.NewReader(raw))
 		req.Header.Set("Content-Type", "application/json")
@@ -560,12 +560,12 @@ func TestOrderReplaceEndToEnd(t *testing.T) {
 		if err != nil {
 			t.Fatalf("http post: %v", err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		b, _ := io.ReadAll(resp.Body)
-		return resp, b
+		return resp.StatusCode, b
 	}
 
-	patchHTTP := func(uid uuid.UUID, orderID uuid.UUID, body map[string]any) (*http.Response, []byte) {
+	patchHTTP := func(uid uuid.UUID, orderID uuid.UUID, body map[string]any) (int, []byte) {
 		raw, _ := json.Marshal(body)
 		req, _ := http.NewRequest(http.MethodPatch, fmt.Sprintf("%s/api/v1/orders/%s", srv.URL, orderID), bytes.NewReader(raw))
 		req.Header.Set("Content-Type", "application/json")
@@ -574,9 +574,9 @@ func TestOrderReplaceEndToEnd(t *testing.T) {
 		if err != nil {
 			t.Fatalf("http patch: %v", err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		b, _ := io.ReadAll(resp.Body)
-		return resp, b
+		return resp.StatusCode, b
 	}
 
 	drainAndSettle := func() {
@@ -596,11 +596,11 @@ func TestOrderReplaceEndToEnd(t *testing.T) {
 	}
 
 	// 1. Alice places BUY LIMIT for 10 @ $185.00 (18500 cents) -> reserves $1,850.00 (185,000 cents).
-	resp, body := placeHTTP(alice, "a-buy-1", map[string]any{
+	status, body := placeHTTP(alice, "a-buy-1", map[string]any{
 		"symbol": "AAPL", "side": "BUY", "type": "LIMIT", "price": 18500, "qty": 10,
 	})
-	if resp.StatusCode != http.StatusAccepted {
-		t.Fatalf("alice place order status=%d body=%s", resp.StatusCode, body)
+	if status != http.StatusAccepted {
+		t.Fatalf("alice place order status=%d body=%s", status, body)
 	}
 	var aliceOrd order.Order
 	_ = json.Unmarshal(body, &aliceOrd)
@@ -613,12 +613,12 @@ func TestOrderReplaceEndToEnd(t *testing.T) {
 
 	// 2. Alice amends her order to 12 @ $186.00 (18600 cents) -> needs 12*18600 = 223,200 cents reserved.
 	// Extra reservation needed = 223,200 - 185,000 = 38,200 cents.
-	resp, body = patchHTTP(alice, aliceOrd.ID, map[string]any{
+	status, body = patchHTTP(alice, aliceOrd.ID, map[string]any{
 		"price": 18600,
 		"qty":   12,
 	})
-	if resp.StatusCode != http.StatusAccepted {
-		t.Fatalf("alice patch status=%d body=%s", resp.StatusCode, body)
+	if status != http.StatusAccepted {
+		t.Fatalf("alice patch status=%d body=%s", status, body)
 	}
 	var repRes order.ReplaceResult
 	_ = json.Unmarshal(body, &repRes)
@@ -649,12 +649,12 @@ func TestOrderReplaceEndToEnd(t *testing.T) {
 
 	// 3. Alice amends down: reduce qty to 8 @ $184.00 (18400 cents) -> needs 8*18400 = 147,200 cents reserved.
 	// Surplus should be released by ledger when REPLACED is processed!
-	resp, body = patchHTTP(alice, aliceOrd.ID, map[string]any{
+	status, body = patchHTTP(alice, aliceOrd.ID, map[string]any{
 		"price": 18400,
 		"qty":   8,
 	})
-	if resp.StatusCode != http.StatusAccepted {
-		t.Fatalf("alice patch down status=%d body=%s", resp.StatusCode, body)
+	if status != http.StatusAccepted {
+		t.Fatalf("alice patch down status=%d body=%s", status, body)
 	}
 	_ = json.Unmarshal(body, &repRes)
 	if repRes.ReservedDelta != 0 {
@@ -680,11 +680,11 @@ func TestOrderReplaceEndToEnd(t *testing.T) {
 	}
 
 	// 4. Bob sells 8 @ $184.00 -> fully fills Alice's replaced order!
-	resp, body = placeHTTP(bob, "b-sell-1", map[string]any{
+	status, body = placeHTTP(bob, "b-sell-1", map[string]any{
 		"symbol": "AAPL", "side": "SELL", "type": "LIMIT", "price": 18400, "qty": 8,
 	})
-	if resp.StatusCode != http.StatusAccepted {
-		t.Fatalf("bob sell status=%d body=%s", resp.StatusCode, body)
+	if status != http.StatusAccepted {
+		t.Fatalf("bob sell status=%d body=%s", status, body)
 	}
 
 	drainAndSettle()

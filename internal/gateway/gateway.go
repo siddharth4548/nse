@@ -691,7 +691,7 @@ func (s *Server) proxyToOrderService(w http.ResponseWriter, r *http.Request, met
 		httpx.WriteProblem(w, r, http.StatusBadGateway, "Order Service Unreachable", err.Error())
 		return
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if ct := resp.Header.Get("Content-Type"); ct != "" {
 		w.Header().Set("Content-Type", ct)
 	}

@@ -224,7 +224,7 @@ func runHTTPLoad(gatewayURL string, numUsers, totalOrders int) error {
 			AccessToken string `json:"access_token"`
 		}
 		_ = json.NewDecoder(resp.Body).Decode(&pair)
-		resp.Body.Close()
+		_ = resp.Body.Close()
 		tokens[i] = pair.AccessToken
 
 		seedBody, _ := json.Marshal(map[string]any{"cash_cents": 500_000_000, "symbol": "AAPL", "shares": 100_000})
@@ -269,7 +269,7 @@ func runHTTPLoad(gatewayURL string, numUsers, totalOrders int) error {
 				latencies[i] = time.Since(t0)
 				if err == nil {
 					_, _ = io.Copy(io.Discard, resp.Body)
-					resp.Body.Close()
+					_ = resp.Body.Close()
 				}
 			}
 		}(w)
