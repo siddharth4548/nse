@@ -1,6 +1,6 @@
 // Package testpg spins up an ephemeral PostgreSQL database (using either
 // $TEST_DATABASE_URL or a local user-space pg_ctl cluster over a Unix socket in
-// /tmp) and applies all OrderFlow migrations.
+// /tmp) and applies all NSE migrations.
 package testpg
 
 import (
@@ -17,7 +17,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/tejas004s/orderflow/migrations"
+	"github.com/tejas004s/nse/migrations"
 )
 
 var (
@@ -54,7 +54,7 @@ func ensureCluster() (string, string, error) {
 		return u, "", nil
 	}
 	clusterOnce.Do(func() {
-		dir := "/tmp/orderflow-testpg-shared"
+		dir := "/tmp/nse-testpg-shared"
 		sockDir := filepath.Join(dir, "sock")
 		if pingUnix(sockDir) {
 			clusterSock = sockDir

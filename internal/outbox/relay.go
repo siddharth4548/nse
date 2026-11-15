@@ -20,7 +20,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/tejas004s/orderflow/internal/obs"
+	"github.com/tejas004s/nse/internal/obs"
 )
 
 // Message is a single outbox row to be published.

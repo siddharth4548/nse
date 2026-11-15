@@ -1,4 +1,4 @@
-// Command matching runs the OrderFlow matching-engine.
+// Command matching runs the NSE matching-engine.
 //
 // Maintains per-symbol order books and matches by price-time priority.
 package main
@@ -9,10 +9,10 @@ import (
 
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/tejas004s/orderflow/internal/app"
-	"github.com/tejas004s/orderflow/internal/kafka"
-	"github.com/tejas004s/orderflow/internal/matching"
-	"github.com/tejas004s/orderflow/internal/outbox"
+	"github.com/tejas004s/nse/internal/app"
+	"github.com/tejas004s/nse/internal/kafka"
+	"github.com/tejas004s/nse/internal/matching"
+	"github.com/tejas004s/nse/internal/outbox"
 )
 
 func main() {

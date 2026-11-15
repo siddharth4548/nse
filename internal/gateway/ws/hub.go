@@ -16,10 +16,10 @@ import (
 	"github.com/coder/websocket"
 	"github.com/google/uuid"
 
-	"github.com/tejas004s/orderflow/internal/auth"
-	"github.com/tejas004s/orderflow/internal/engine"
-	"github.com/tejas004s/orderflow/internal/events"
-	"github.com/tejas004s/orderflow/internal/obs"
+	"github.com/tejas004s/nse/internal/auth"
+	"github.com/tejas004s/nse/internal/engine"
+	"github.com/tejas004s/nse/internal/events"
+	"github.com/tejas004s/nse/internal/obs"
 )
 
 // ClientBufferSize is the bounded per-client outbound message capacity. Slow

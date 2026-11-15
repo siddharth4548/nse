@@ -8,7 +8,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/tejas004s/orderflow/internal/obs"
+	"github.com/tejas004s/nse/internal/obs"
 )
 
 // HeaderCorrelationID is the HTTP header carrying the request correlation ID.

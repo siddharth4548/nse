@@ -183,7 +183,7 @@ export const PriceChart: React.FC<PriceChartProps> = ({
       <div ref={containerRef} className="chart-canvas" />
 
       <div className="groww-chart-toolbar">
-        <div className="groww-exchange-badge">OFX · EQ · {symbol}</div>
+        <div className="groww-exchange-badge">NSE · EQ · {symbol}</div>
 
         <div className="groww-timeframe-pills">
           {INTERVALS.map((tf) => (

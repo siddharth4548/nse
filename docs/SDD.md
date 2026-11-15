@@ -1,4 +1,4 @@
-# Software Design Document: OrderFlow, an Event-Driven Paper-Trading Exchange
+# Software Design Document: NSE, an Event-Driven Paper-Trading Exchange
 
 Version 1.0 | Stack: Go, Kafka, PostgreSQL, React (TypeScript)
 
@@ -6,7 +6,7 @@ Version 1.0 | Stack: Go, Kafka, PostgreSQL, React (TypeScript)
 
 ## 1. Purpose and Scope
 
-OrderFlow is a simulated stock exchange. Users place buy/sell orders on virtual money. A matching engine pairs orders, a ledger settles the trades, and a React dashboard shows the live order book, prices, positions and P&L.
+NSE is a simulated stock exchange. Users place buy/sell orders on virtual money. A matching engine pairs orders, a ledger settles the trades, and a React dashboard shows the live order book, prices, positions and P&L.
 
 **Goal:** demonstrate production-grade backend engineering: event-driven architecture, exactly-once *effects*, crash recovery, and measurable performance.
 
@@ -300,7 +300,7 @@ Publish **measured** numbers in the README with hardware stated. Measured number
 ## 15. Repository Layout
 
 ```
-orderflow/
+nse/
   cmd/{gateway,order,matching,ledger,marketdata,botrunner}/
   internal/{events,kafka,db,engine,ledger,auth,config,obs}/
   migrations/

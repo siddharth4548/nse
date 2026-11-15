@@ -1,4 +1,4 @@
-// Command marketdata runs the OrderFlow marketdata-service.
+// Command marketdata runs the NSE marketdata-service.
 //
 // Simulates price ticks and aggregates OHLCV candles.
 package main
@@ -9,10 +9,10 @@ import (
 
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/tejas004s/orderflow/internal/app"
-	"github.com/tejas004s/orderflow/internal/kafka"
-	"github.com/tejas004s/orderflow/internal/marketdata"
-	"github.com/tejas004s/orderflow/internal/outbox"
+	"github.com/tejas004s/nse/internal/app"
+	"github.com/tejas004s/nse/internal/kafka"
+	"github.com/tejas004s/nse/internal/marketdata"
+	"github.com/tejas004s/nse/internal/outbox"
 )
 
 func main() {

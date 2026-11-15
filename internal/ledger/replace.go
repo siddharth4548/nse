@@ -7,7 +7,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/tejas004s/orderflow/internal/events"
+	"github.com/tejas004s/nse/internal/events"
 )
 
 // Order replace settlement (docs/adr/0007-order-replace.md).

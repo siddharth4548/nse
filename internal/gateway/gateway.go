@@ -19,12 +19,12 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/tejas004s/orderflow/internal/auth"
-	"github.com/tejas004s/orderflow/internal/events"
-	"github.com/tejas004s/orderflow/internal/gateway/ws"
-	"github.com/tejas004s/orderflow/internal/httpx"
-	"github.com/tejas004s/orderflow/internal/obs"
-	"github.com/tejas004s/orderflow/internal/order"
+	"github.com/tejas004s/nse/internal/auth"
+	"github.com/tejas004s/nse/internal/events"
+	"github.com/tejas004s/nse/internal/gateway/ws"
+	"github.com/tejas004s/nse/internal/httpx"
+	"github.com/tejas004s/nse/internal/obs"
+	"github.com/tejas004s/nse/internal/order"
 )
 
 // Server bundles all gateway dependencies.
@@ -481,7 +481,7 @@ func (s *Server) handleFillsCSV(w http.ResponseWriter, r *http.Request) {
 	defer rows.Close()
 
 	w.Header().Set("Content-Type", "text/csv; charset=utf-8")
-	w.Header().Set("Content-Disposition", `attachment; filename="orderflow_fills.csv"`)
+	w.Header().Set("Content-Disposition", `attachment; filename="nse_fills.csv"`)
 	w.WriteHeader(http.StatusOK)
 
 	cw := csv.NewWriter(w)

@@ -5,7 +5,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/tejas004s/orderflow/internal/engine"
+	"github.com/tejas004s/nse/internal/engine"
 )
 
 func TestEnvelopeAndCommandRoundTrip(t *testing.T) {

@@ -1,4 +1,4 @@
-// Command ledger runs the OrderFlow ledger-service.
+// Command ledger runs the NSE ledger-service.
 //
 // Settles trades idempotently into the double-entry ledger.
 package main
@@ -9,10 +9,10 @@ import (
 
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/tejas004s/orderflow/internal/app"
-	"github.com/tejas004s/orderflow/internal/kafka"
-	"github.com/tejas004s/orderflow/internal/ledger"
-	"github.com/tejas004s/orderflow/internal/outbox"
+	"github.com/tejas004s/nse/internal/app"
+	"github.com/tejas004s/nse/internal/kafka"
+	"github.com/tejas004s/nse/internal/ledger"
+	"github.com/tejas004s/nse/internal/outbox"
 )
 
 func main() {

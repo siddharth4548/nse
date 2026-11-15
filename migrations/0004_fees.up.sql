@@ -1,6 +1,6 @@
 -- Seed system EXCHANGE_FEES user and USD revenue account.
 INSERT INTO users (id, email, password_hash, is_bot)
-VALUES ('00000000-0000-0000-0000-00000000fee5', 'exchange_fees@system.orderflow', 'system', true)
+VALUES ('00000000-0000-0000-0000-00000000fee5', 'exchange_fees@system.nse', 'system', true)
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO accounts (user_id, currency, available, reserved)

@@ -1,4 +1,4 @@
-// Command order runs the OrderFlow order-service.
+// Command order runs the NSE order-service.
 //
 // Validates orders, reserves funds and publishes commands via the outbox.
 package main
@@ -8,10 +8,10 @@ import (
 
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/tejas004s/orderflow/internal/app"
-	"github.com/tejas004s/orderflow/internal/kafka"
-	"github.com/tejas004s/orderflow/internal/order"
-	"github.com/tejas004s/orderflow/internal/outbox"
+	"github.com/tejas004s/nse/internal/app"
+	"github.com/tejas004s/nse/internal/kafka"
+	"github.com/tejas004s/nse/internal/order"
+	"github.com/tejas004s/nse/internal/outbox"
 )
 
 func main() {

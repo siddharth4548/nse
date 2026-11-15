@@ -15,9 +15,9 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/tejas004s/orderflow/internal/events"
-	"github.com/tejas004s/orderflow/internal/kafka"
-	"github.com/tejas004s/orderflow/internal/outbox"
+	"github.com/tejas004s/nse/internal/events"
+	"github.com/tejas004s/nse/internal/kafka"
+	"github.com/tejas004s/nse/internal/outbox"
 )
 
 var candleTimeframes = []struct {

@@ -1,5 +1,5 @@
 // Command loadgen runs throughput, latency (p50/p95/p99), and chaos recovery
-// benchmarks against OrderFlow (SDD sections 11, 14).
+// benchmarks against NSE (SDD sections 11, 14).
 //
 // Modes:
 //
@@ -8,7 +8,7 @@
 //	    snapshot crash-recovery latency in-process.
 //
 //	loadgen -gateway http://localhost:8080 -users 16 -orders 5000
-//	    Drives concurrent HTTP order placement against a live OrderFlow stack.
+//	    Drives concurrent HTTP order placement against a live NSE stack.
 package main
 
 import (
@@ -30,10 +30,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/tejas004s/orderflow/internal/engine"
-	"github.com/tejas004s/orderflow/internal/events"
-	"github.com/tejas004s/orderflow/internal/matching"
-	"github.com/tejas004s/orderflow/internal/outbox"
+	"github.com/tejas004s/nse/internal/engine"
+	"github.com/tejas004s/nse/internal/events"
+	"github.com/tejas004s/nse/internal/matching"
+	"github.com/tejas004s/nse/internal/outbox"
 )
 
 type noopPub struct {
@@ -191,7 +191,7 @@ func runEngineAndChaosBench(n int) {
 	pureElapsed := time.Since(pureStart)
 	slices.Sort(pureLat)
 
-	fmt.Printf("=== OrderFlow Matching & Crash-Recovery Benchmark (%d orders) ===\n", n)
+	fmt.Printf("=== NSE Matching & Crash-Recovery Benchmark (%d orders) ===\n", n)
 	fmt.Printf("Pure Engine Throughput:     %.0f orders/sec\n", float64(n)/pureElapsed.Seconds())
 	fmt.Printf("Pure Match Latency:         p50=%v  p95=%v  p99=%v\n",
 		pureLat[n*50/100], pureLat[n*95/100], pureLat[n*99/100])
@@ -214,7 +214,7 @@ func runHTTPLoad(gatewayURL string, numUsers, totalOrders int) error {
 
 	tokens := make([]string, numUsers)
 	for i := 0; i < numUsers; i++ {
-		email := fmt.Sprintf("loaduser-%d-%d@orderflow.local", time.Now().Unix(), i)
+		email := fmt.Sprintf("loaduser-%d-%d@nse.local", time.Now().Unix(), i)
 		raw, _ := json.Marshal(map[string]string{"email": email, "password": "password123"})
 		resp, err := cl.Post(gatewayURL+"/api/v1/auth/register", "application/json", bytes.NewReader(raw))
 		if err != nil {
@@ -278,7 +278,7 @@ func runHTTPLoad(gatewayURL string, numUsers, totalOrders int) error {
 	elapsed := time.Since(start)
 	slices.Sort(latencies)
 
-	fmt.Printf("=== OrderFlow HTTP Load Report (%d orders, %d concurrent users) ===\n", totalOrders, numUsers)
+	fmt.Printf("=== NSE HTTP Load Report (%d orders, %d concurrent users) ===\n", totalOrders, numUsers)
 	fmt.Printf("Total Elapsed: %v\n", elapsed)
 	fmt.Printf("Throughput:    %.1f orders/sec\n", float64(totalOrders)/elapsed.Seconds())
 	fmt.Printf("HTTP Latency:  p50=%v  p95=%v  p99=%v\n",

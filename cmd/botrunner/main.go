@@ -1,4 +1,4 @@
-// Command botrunner runs the OrderFlow botrunner.
+// Command botrunner runs the NSE botrunner.
 //
 // Market-maker and noise-trader bots that keep the exchange alive.
 package main
@@ -6,9 +6,9 @@ package main
 import (
 	"os"
 
-	"github.com/tejas004s/orderflow/internal/app"
-	"github.com/tejas004s/orderflow/internal/bots"
-	"github.com/tejas004s/orderflow/internal/config"
+	"github.com/tejas004s/nse/internal/app"
+	"github.com/tejas004s/nse/internal/bots"
+	"github.com/tejas004s/nse/internal/config"
 )
 
 func main() {

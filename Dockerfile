@@ -1,4 +1,4 @@
-# One image containing every OrderFlow binary; docker compose picks the
+# One image containing every NSE binary; docker compose picks the
 # command per service. Keeps builds fast and caching simple.
 FROM golang:1.26-alpine AS build
 WORKDIR /src

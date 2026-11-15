@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# OrderFlow Chaos Test (SDD section 14 & Milestone M7):
+# NSE Chaos Test (SDD section 14 & Milestone M7):
 # Kills the matching-engine container mid-stream with SIGKILL (kill -9) while
 # bots and orders are flowing, restarts it, waits for readiness (< 10s target),
 # and runs `ofctl reconcile` to verify zero lost or duplicated trades and a

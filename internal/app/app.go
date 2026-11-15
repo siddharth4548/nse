@@ -1,5 +1,5 @@
 // Package app wires the shared dependencies (config, logger, Postgres,
-// Kafka, service runtime) that every OrderFlow binary needs.
+// Kafka, service runtime) that every NSE binary needs.
 package app
 
 import (
@@ -11,11 +11,11 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/tejas004s/orderflow/internal/config"
-	"github.com/tejas004s/orderflow/internal/db"
-	"github.com/tejas004s/orderflow/internal/kafka"
-	"github.com/tejas004s/orderflow/internal/obs"
-	"github.com/tejas004s/orderflow/internal/svc"
+	"github.com/tejas004s/nse/internal/config"
+	"github.com/tejas004s/nse/internal/db"
+	"github.com/tejas004s/nse/internal/kafka"
+	"github.com/tejas004s/nse/internal/obs"
+	"github.com/tejas004s/nse/internal/svc"
 )
 
 // Needs declares which infrastructure a binary depends on.

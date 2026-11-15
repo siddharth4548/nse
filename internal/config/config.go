@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// Config holds settings shared by all OrderFlow services.
+// Config holds settings shared by all NSE services.
 type Config struct {
 	Service      string
 	HTTPAddr     string
@@ -27,7 +27,7 @@ func Load(service, defaultAddr string) Config {
 	return Config{
 		Service:      service,
 		HTTPAddr:     String("HTTP_ADDR", defaultAddr),
-		DatabaseURL:  String("DATABASE_URL", "postgres://orderflow:orderflow@localhost:5432/orderflow?sslmode=disable"),
+		DatabaseURL:  String("DATABASE_URL", "postgres://nse:nse@localhost:5432/nse?sslmode=disable"),
 		KafkaBrokers: List("KAFKA_BROKERS", []string{"localhost:29092"}),
 		LogLevel:     String("LOG_LEVEL", "info"),
 		Env:          String("APP_ENV", "dev"),

@@ -21,7 +21,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"golang.org/x/crypto/argon2"
 
-	"github.com/tejas004s/orderflow/internal/httpx"
+	"github.com/tejas004s/nse/internal/httpx"
 )
 
 // DefaultInitialCashCents is the virtual USD balance ($100,000.00) granted to

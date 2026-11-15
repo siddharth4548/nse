@@ -9,7 +9,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 
-	"github.com/tejas004s/orderflow/internal/httpx"
+	"github.com/tejas004s/nse/internal/httpx"
 )
 
 // HeaderUserID is passed from api-gateway to order-service on internal calls.

@@ -1,6 +1,6 @@
 {
-  "uid": "orderflow-health",
-  "title": "OrderFlow Exchange Health",
+  "uid": "nse-health",
+  "title": "NSE Exchange Health",
   "timezone": "browser",
   "schemaVersion": 39,
   "version": 1,
@@ -15,7 +15,7 @@
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
-          "expr": "sum by (status) (rate(orderflow_orders_total[1m]))",
+          "expr": "sum by (status) (rate(nse_orders_total[1m]))",
           "legendFormat": "{{status}}"
         }
       ]
@@ -29,11 +29,11 @@
       "fieldConfig": { "defaults": { "unit": "s" } },
       "targets": [
         {
-          "expr": "histogram_quantile(0.50, sum(rate(orderflow_match_latency_seconds_bucket[1m])) by (le))",
+          "expr": "histogram_quantile(0.50, sum(rate(nse_match_latency_seconds_bucket[1m])) by (le))",
           "legendFormat": "p50"
         },
         {
-          "expr": "histogram_quantile(0.99, sum(rate(orderflow_match_latency_seconds_bucket[1m])) by (le))",
+          "expr": "histogram_quantile(0.99, sum(rate(nse_match_latency_seconds_bucket[1m])) by (le))",
           "legendFormat": "p99"
         }
       ]
@@ -46,7 +46,7 @@
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
-          "expr": "sum by (symbol) (rate(orderflow_trades_executed_total[1m]))",
+          "expr": "sum by (symbol) (rate(nse_trades_executed_total[1m]))",
           "legendFormat": "{{symbol}}"
         }
       ]
@@ -59,7 +59,7 @@
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
-          "expr": "sum(orderflow_ws_connections)",
+          "expr": "sum(nse_ws_connections)",
           "legendFormat": "WS Clients"
         }
       ]
@@ -72,7 +72,7 @@
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
-          "expr": "max(orderflow_outbox_published_batch_size)",
+          "expr": "max(nse_outbox_published_batch_size)",
           "legendFormat": "Batch"
         }
       ]
@@ -86,7 +86,7 @@
       "fieldConfig": { "defaults": { "unit": "s" } },
       "targets": [
         {
-          "expr": "histogram_quantile(0.99, sum(rate(orderflow_http_request_duration_seconds_bucket[1m])) by (le, method))",
+          "expr": "histogram_quantile(0.99, sum(rate(nse_http_request_duration_seconds_bucket[1m])) by (le, method))",
           "legendFormat": "{{method}} p99"
         }
       ]

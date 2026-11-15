@@ -9,7 +9,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/tejas004s/orderflow/internal/engine"
+	"github.com/tejas004s/nse/internal/engine"
 )
 
 // SchemaVersion is carried on every Envelope from day one (SDD section 4.3).

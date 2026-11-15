@@ -108,16 +108,16 @@ func (r *Runner) bootstrap(ctx context.Context) error {
 		return err
 	}
 	var err error
-	if r.mmBuy, err = r.ensureBot(ctx, "mm-bids@bots.orderflow.local"); err != nil {
+	if r.mmBuy, err = r.ensureBot(ctx, "mm-bids@bots.nse.local"); err != nil {
 		return err
 	}
-	if r.mmSell, err = r.ensureBot(ctx, "mm-asks@bots.orderflow.local"); err != nil {
+	if r.mmSell, err = r.ensureBot(ctx, "mm-asks@bots.nse.local"); err != nil {
 		return err
 	}
-	if r.noiseA, err = r.ensureBot(ctx, "noise-alpha@bots.orderflow.local"); err != nil {
+	if r.noiseA, err = r.ensureBot(ctx, "noise-alpha@bots.nse.local"); err != nil {
 		return err
 	}
-	if r.noiseB, err = r.ensureBot(ctx, "noise-beta@bots.orderflow.local"); err != nil {
+	if r.noiseB, err = r.ensureBot(ctx, "noise-beta@bots.nse.local"); err != nil {
 		return err
 	}
 	return nil

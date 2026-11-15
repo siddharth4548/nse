@@ -1,4 +1,4 @@
-module github.com/tejas004s/orderflow
+module github.com/tejas004s/nse
 
 go 1.26.0
 

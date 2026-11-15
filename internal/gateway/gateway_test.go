@@ -14,17 +14,17 @@ import (
 
 	"github.com/coder/websocket"
 
-	"github.com/tejas004s/orderflow/internal/auth"
-	"github.com/tejas004s/orderflow/internal/events"
-	"github.com/tejas004s/orderflow/internal/gateway"
-	"github.com/tejas004s/orderflow/internal/gateway/ws"
-	"github.com/tejas004s/orderflow/internal/kafka"
-	"github.com/tejas004s/orderflow/internal/ledger"
-	"github.com/tejas004s/orderflow/internal/marketdata"
-	"github.com/tejas004s/orderflow/internal/matching"
-	"github.com/tejas004s/orderflow/internal/order"
-	"github.com/tejas004s/orderflow/internal/outbox"
-	"github.com/tejas004s/orderflow/internal/testpg"
+	"github.com/tejas004s/nse/internal/auth"
+	"github.com/tejas004s/nse/internal/events"
+	"github.com/tejas004s/nse/internal/gateway"
+	"github.com/tejas004s/nse/internal/gateway/ws"
+	"github.com/tejas004s/nse/internal/kafka"
+	"github.com/tejas004s/nse/internal/ledger"
+	"github.com/tejas004s/nse/internal/marketdata"
+	"github.com/tejas004s/nse/internal/matching"
+	"github.com/tejas004s/nse/internal/order"
+	"github.com/tejas004s/nse/internal/outbox"
+	"github.com/tejas004s/nse/internal/testpg"
 )
 
 type memPublisher struct {

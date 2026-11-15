@@ -40,7 +40,7 @@ const DEFAULT_INSTRUMENT: Instrument = {
   status: 'ACTIVE',
 };
 
-const OrderFlowExchangeLogo: React.FC<{ size?: number }> = ({ size = 34 }) => (
+const NSELogo: React.FC<{ size?: number }> = ({ size = 34 }) => (
   <svg
     width={size}
     height={size}
@@ -66,12 +66,12 @@ const OrderFlowExchangeLogo: React.FC<{ size?: number }> = ({ size = 34 }) => (
 export const App: React.FC = () => {
   const [auth, setAuth] = useState<TokenPair | null>(() => loadAuth());
   const [authMode, setAuthMode] = useState<'login' | 'register'>('register');
-  const [email, setEmail] = useState('trader@orderflow.dev');
+  const [email, setEmail] = useState('trader@nse.dev');
   const [password, setPassword] = useState('trader123');
   const [authError, setAuthError] = useState<string | null>(null);
 
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const saved = localStorage.getItem('orderflow.theme');
+    const saved = localStorage.getItem('nse.theme');
     return saved === 'dark' ? 'dark' : 'light';
   });
   const [navSection, setNavSection] = useState<
@@ -107,7 +107,7 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('orderflow.theme', theme);
+    localStorage.setItem('nse.theme', theme);
   }, [theme]);
 
   const queryClient = useQueryClient();
@@ -251,7 +251,7 @@ export const App: React.FC = () => {
     }
   };
 
-  // ---- OrderFlow Stock Exchange Login / Onboarding Screen -------------------
+  // ---- NSE Stock Exchange Login / Onboarding Screen -------------------
   if (!auth) {
     return (
       <div className="groww-auth-backdrop">
@@ -259,8 +259,8 @@ export const App: React.FC = () => {
           <div className="groww-auth-promo">
             <div className="groww-auth-promo-top">
               <div className="groww-brand-row">
-                <OrderFlowExchangeLogo size={40} />
-                <span className="groww-promo-brand">OrderFlow Exchange</span>
+                <NSELogo size={40} />
+                <span className="groww-promo-brand">NSE Exchange</span>
               </div>
               <h2>Electronic Central Limit Order Book &amp; Matching Engine.</h2>
               <p>
@@ -277,7 +277,7 @@ export const App: React.FC = () => {
 
           <div className="groww-auth-form-pane">
             <div className="groww-auth-header">
-              <h3>OrderFlow Stock Exchange (OFX)</h3>
+              <h3>NSE Stock Exchange</h3>
               <p className="muted">Authenticate your trading member session to access the CLOB</p>
             </div>
 
@@ -430,7 +430,7 @@ export const App: React.FC = () => {
             <span className="ofx-strip-divider" />
 
             <div className="ofx-index-item">
-              <span className="ofx-index-name">OFX COMPOSITE</span>
+              <span className="ofx-index-name">NSE COMPOSITE</span>
               <span className="mono bold">{ofxIndexVal.toFixed(2)}</span>
               <span
                 className={`mono bold ${
@@ -466,7 +466,7 @@ export const App: React.FC = () => {
         </div>
       </div>
 
-      {/* Tier 2: Main OrderFlow Stock Exchange Navigation Bar */}
+      {/* Tier 2: Main NSE Stock Exchange Navigation Bar */}
       <header className="groww-navbar">
         <div className="groww-navbar-inner">
           <div className="groww-nav-left">
@@ -474,11 +474,11 @@ export const App: React.FC = () => {
               className="groww-brand"
               onClick={() => handleNavClick('explore', 'positions')}
             >
-              <OrderFlowExchangeLogo size={36} />
+              <NSELogo size={36} />
               <div className="ofx-brand-stack">
                 <div className="ofx-brand-top">
-                  <span className="groww-brand-name">OrderFlow</span>
-                  <span className="groww-brand-tag">OFX</span>
+                  <span className="groww-brand-name">NSE</span>
+                  <span className="groww-brand-tag">NSE</span>
                 </div>
                 <span className="ofx-brand-sub">STOCK EXCHANGE · CLOB</span>
               </div>
@@ -549,7 +549,7 @@ export const App: React.FC = () => {
             {searchOpen && (
               <div className="groww-search-dropdown">
                 <div className="ofx-search-drop-head">
-                  <span>LISTED INSTRUMENTS (OFX · EQ)</span>
+                  <span>LISTED INSTRUMENTS (NSE · EQ)</span>
                   <span>LTP</span>
                 </div>
                 {filteredInstruments.length === 0 ? (
@@ -574,7 +574,7 @@ export const App: React.FC = () => {
                           <div>
                             <div className="bold">{inst.name}</div>
                             <div className="muted" style={{ fontSize: '11px' }}>
-                              OFX · EQ · {inst.symbol}
+                              NSE · EQ · {inst.symbol}
                             </div>
                           </div>
                         </div>

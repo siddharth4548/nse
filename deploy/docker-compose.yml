@@ -1,13 +1,13 @@
-# OrderFlow local stack. Usage (from repo root):
+# NSE local stack. Usage (from repo root):
 #   docker compose -f deploy/docker-compose.yml up -d --build --wait
-name: orderflow
+name: nse
 
 x-service: &service
-  image: orderflow:dev
+  image: nse:dev
   pull_policy: never
   restart: unless-stopped
   environment: &env
-    DATABASE_URL: postgres://orderflow:orderflow@postgres:5432/orderflow?sslmode=disable
+    DATABASE_URL: postgres://nse:nse@postgres:5432/nse?sslmode=disable
     KAFKA_BROKERS: kafka:9092
     LOG_LEVEL: ${LOG_LEVEL:-info}
     APP_ENV: ${APP_ENV:-dev}
@@ -20,13 +20,13 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: orderflow
-      POSTGRES_PASSWORD: orderflow
-      POSTGRES_DB: orderflow
+      POSTGRES_USER: nse
+      POSTGRES_PASSWORD: nse
+      POSTGRES_DB: nse
     ports: ["5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U orderflow -d orderflow"]
+      test: ["CMD-SHELL", "pg_isready -U nse -d nse"]
       interval: 2s
       timeout: 3s
       retries: 30
@@ -59,7 +59,7 @@ services:
 
   # One-shot: apply migrations and create topics, then exit 0.
   init:
-    image: orderflow:dev
+    image: nse:dev
     build: { context: .., dockerfile: Dockerfile }
     command: ["ofctl", "init"]
     environment: *env

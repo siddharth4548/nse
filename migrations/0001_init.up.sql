@@ -1,4 +1,4 @@
--- OrderFlow initial schema (SDD section 6).
+-- NSE initial schema (SDD section 6).
 -- Money is stored as BIGINT minor units (cents); quantities as BIGINT shares.
 
 CREATE TABLE users (

@@ -1,4 +1,4 @@
-// Command gateway runs the OrderFlow api-gateway.
+// Command gateway runs the NSE api-gateway.
 //
 // REST + WebSocket entry point: auth, rate limiting, live fan-out.
 package main
@@ -10,12 +10,12 @@ import (
 	"github.com/google/uuid"
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/tejas004s/orderflow/internal/app"
-	"github.com/tejas004s/orderflow/internal/auth"
-	"github.com/tejas004s/orderflow/internal/config"
-	"github.com/tejas004s/orderflow/internal/gateway"
-	"github.com/tejas004s/orderflow/internal/gateway/ws"
-	"github.com/tejas004s/orderflow/internal/kafka"
+	"github.com/tejas004s/nse/internal/app"
+	"github.com/tejas004s/nse/internal/auth"
+	"github.com/tejas004s/nse/internal/config"
+	"github.com/tejas004s/nse/internal/gateway"
+	"github.com/tejas004s/nse/internal/gateway/ws"
+	"github.com/tejas004s/nse/internal/kafka"
 )
 
 func main() {

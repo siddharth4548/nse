@@ -125,7 +125,7 @@ export const OrderTicket: React.FC<OrderTicketProps> = ({
         <div className="groww-pad-stock-info">
           <div className="groww-pad-title">DMA Order Entry · {instrument.symbol}</div>
           <div className="groww-pad-exch">
-            OFX · EQ · {instrument.name} · LTP <span className="mono">${formatPrice(refPx)}</span>
+            NSE · EQ · {instrument.name} · LTP <span className="mono">${formatPrice(refPx)}</span>
           </div>
         </div>
       </div>
@@ -185,7 +185,7 @@ export const OrderTicket: React.FC<OrderTicketProps> = ({
         <div className="groww-input-row">
           <div className="groww-input-label">
             <span>Order Qty</span>
-            <span className="groww-input-sub">OFX · Lot Size {instrument.lot_size}</span>
+            <span className="groww-input-sub">NSE · Lot Size {instrument.lot_size}</span>
           </div>
           <div className="groww-input-box-wrap">
             <input

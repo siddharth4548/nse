@@ -17,9 +17,9 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/tejas004s/orderflow/internal/events"
-	"github.com/tejas004s/orderflow/internal/kafka"
-	"github.com/tejas004s/orderflow/internal/outbox"
+	"github.com/tejas004s/nse/internal/events"
+	"github.com/tejas004s/nse/internal/kafka"
+	"github.com/tejas004s/nse/internal/outbox"
 )
 
 // ConsumerName identifies ledger-service in the processed_events table.
@@ -150,7 +150,7 @@ func (s *Service) ApplyTrade(ctx context.Context, eventID uuid.UUID, tr events.T
 	if feesEnabled {
 		_, _ = tx.Exec(ctx, `
 			INSERT INTO users (id, email, password_hash, is_bot)
-			VALUES ($1, 'exchange_fees@system.orderflow', 'system', true)
+			VALUES ($1, 'exchange_fees@system.nse', 'system', true)
 			ON CONFLICT (id) DO NOTHING
 		`, ExchangeFeesUserID)
 		_, _ = tx.Exec(ctx, `

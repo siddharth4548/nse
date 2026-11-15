@@ -1,4 +1,4 @@
-// Package kafka wraps franz-go with OrderFlow's delivery defaults:
+// Package kafka wraps franz-go with NSE's delivery defaults:
 // idempotent producers with acks=all, and consumers with manual offset
 // commits (SDD section 4.4).
 package kafka

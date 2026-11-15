@@ -9,7 +9,7 @@ import type {
   Trade,
 } from './types';
 
-const STORAGE_KEY = 'orderflow.auth';
+const STORAGE_KEY = 'nse.auth';
 
 export function loadAuth(): TokenPair | null {
   try {
@@ -203,7 +203,7 @@ export const api = {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'orderflow_fills.csv';
+    a.download = 'nse_fills.csv';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

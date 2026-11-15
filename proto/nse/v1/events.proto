@@ -1,10 +1,10 @@
 syntax = "proto3";
 
-package orderflow.v1;
+package nse.v1;
 
-option go_package = "github.com/tejas004s/orderflow/internal/events;events";
+option go_package = "github.com/tejas004s/nse/internal/events;events";
 
-// Envelope wraps every Kafka message in OrderFlow (SDD section 4.3).
+// Envelope wraps every Kafka message in NSE (SDD section 4.3).
 message Envelope {
   string event_id       = 1; // UUID
   string event_type     = 2; // e.g. "order.command.place", "order.event", "trade.executed"

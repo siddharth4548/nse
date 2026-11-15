@@ -1,4 +1,4 @@
-// Command ofctl is the OrderFlow admin CLI.
+// Command ofctl is the NSE admin CLI.
 //
 //	ofctl migrate          apply database migrations ($DATABASE_URL)
 //	ofctl topics           create Kafka topics ($KAFKA_BROKERS)
@@ -19,10 +19,10 @@ import (
 	"github.com/twmb/franz-go/pkg/kadm"
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/tejas004s/orderflow/internal/config"
-	"github.com/tejas004s/orderflow/internal/kafka"
-	"github.com/tejas004s/orderflow/internal/ledger"
-	"github.com/tejas004s/orderflow/migrations"
+	"github.com/tejas004s/nse/internal/config"
+	"github.com/tejas004s/nse/internal/kafka"
+	"github.com/tejas004s/nse/internal/ledger"
+	"github.com/tejas004s/nse/migrations"
 )
 
 func main() {

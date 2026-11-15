@@ -10,8 +10,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/tejas004s/orderflow/internal/auth"
-	"github.com/tejas004s/orderflow/internal/httpx"
+	"github.com/tejas004s/nse/internal/auth"
+	"github.com/tejas004s/nse/internal/httpx"
 )
 
 type bucket struct {
