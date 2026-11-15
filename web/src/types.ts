@@ -7,6 +7,7 @@ export interface Instrument {
   ref_price: number;
   last_price: number;
   status: 'ACTIVE' | 'HALTED';
+  halted_until?: number;
 }
 
 export interface Level {
@@ -43,13 +44,16 @@ export interface Candle {
   volume: number;
 }
 
+export type OrderType = 'LIMIT' | 'MARKET' | 'STOP' | 'STOP_LIMIT';
+
 export interface Order {
   id: string;
   user_id: string;
   symbol: string;
   side: 'BUY' | 'SELL';
-  type: 'LIMIT' | 'MARKET';
+  type: OrderType;
   price?: number;
+  stop_price?: number;
   protection_price?: number;
   qty: number;
   filled_qty: number;
@@ -81,6 +85,17 @@ export interface Portfolio {
   total_equity: number;
 }
 
+export interface LeaderboardEntry {
+  rank: number;
+  user_id: string;
+  trader: string;
+  cash_total: number;
+  market_value: number;
+  unrealised_pnl: number;
+  total_equity: number;
+  trade_count: number;
+}
+
 export interface TokenPair {
   user_id: string;
   email: string;
@@ -90,7 +105,14 @@ export interface TokenPair {
 }
 
 export interface WSOutboundMsg {
-  type: 'book.snapshot' | 'book.delta' | 'trade' | 'tick' | 'candle' | 'order.update';
+  type:
+    | 'book.snapshot'
+    | 'book.delta'
+    | 'trade'
+    | 'tick'
+    | 'candle'
+    | 'order.update'
+    | 'symbol.halted';
   channel?: string;
   symbol?: string;
   seq?: number;
