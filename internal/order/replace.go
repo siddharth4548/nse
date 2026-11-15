@@ -271,4 +271,3 @@ func (s *Service) ReplaceOrder(ctx context.Context, req ReplaceRequest) (Replace
 		ReservedDelta: delta, Status: "PENDING",
 	}, nil
 }
-

@@ -166,4 +166,3 @@ func adjustReservation(ctx context.Context, tx pgx.Tx, side string, userID uuid.
 	}
 	return reserved + delta, nil
 }
-

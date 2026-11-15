@@ -171,24 +171,24 @@ func FromEngineCommand(c engine.Command) OrderCommand {
 // PrevPrice/PrevQty/PrevFilled its state just before the replace. "REPLACE_REJECT"
 // means the replace was refused and the order is unchanged.
 type OrderEvent struct {
-	EventID    uuid.UUID `json:"event_id"`
-	CommandID  uuid.UUID `json:"command_id"`
-	Kind       string    `json:"kind"` // "ORDER" | "CANCEL_REJECT" | "DUPLICATE" | "REPLACED" | "REPLACE_REJECT"
-	Symbol     string    `json:"symbol"`
-	Seq        uint64    `json:"seq"`
-	Timestamp  int64     `json:"timestamp"`
-	OrderID    uuid.UUID `json:"order_id"`
-	UserID     uuid.UUID `json:"user_id"`
-	Side       string    `json:"side,omitempty"`
-	OrderType  string    `json:"order_type,omitempty"`
-	Price      int64     `json:"price,omitempty"`
-	StopPrice  int64     `json:"stop_price,omitempty"`
-	Qty        int64     `json:"qty,omitempty"`
-	FilledQty  int64     `json:"filled_qty"`
-	LeavesQty  int64     `json:"leaves_qty"`
-	Status     string    `json:"status,omitempty"`
-	Reason     string    `json:"reason,omitempty"`
-	Resting    bool      `json:"resting"`
+	EventID     uuid.UUID `json:"event_id"`
+	CommandID   uuid.UUID `json:"command_id"`
+	Kind        string    `json:"kind"` // "ORDER" | "CANCEL_REJECT" | "DUPLICATE" | "REPLACED" | "REPLACE_REJECT"
+	Symbol      string    `json:"symbol"`
+	Seq         uint64    `json:"seq"`
+	Timestamp   int64     `json:"timestamp"`
+	OrderID     uuid.UUID `json:"order_id"`
+	UserID      uuid.UUID `json:"user_id"`
+	Side        string    `json:"side,omitempty"`
+	OrderType   string    `json:"order_type,omitempty"`
+	Price       int64     `json:"price,omitempty"`
+	StopPrice   int64     `json:"stop_price,omitempty"`
+	Qty         int64     `json:"qty,omitempty"`
+	FilledQty   int64     `json:"filled_qty"`
+	LeavesQty   int64     `json:"leaves_qty"`
+	Status      string    `json:"status,omitempty"`
+	Reason      string    `json:"reason,omitempty"`
+	Resting     bool      `json:"resting"`
 	PrevPrice   int64     `json:"prev_price,omitempty"`
 	PrevQty     int64     `json:"prev_qty,omitempty"`
 	PrevFilled  int64     `json:"prev_filled,omitempty"`

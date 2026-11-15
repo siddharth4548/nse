@@ -15,9 +15,9 @@ const DefaultDedupeWindow = int64(10 * 60 * 1e9) // 10 minutes in ns
 
 // Default Limit-Up / Limit-Down (LULD) circuit breaker parameters.
 const (
-	DefaultLULDBandBps  = int64(1000)          // ±10% (1000 bps)
-	DefaultLULDWindow   = int64(5 * 60 * 1e9)  // 5-minute rolling reference price window (ns)
-	DefaultLULDCooldown = int64(30 * 1e9)      // 30-second halt cooldown (ns)
+	DefaultLULDBandBps  = int64(1000)         // ±10% (1000 bps)
+	DefaultLULDWindow   = int64(5 * 60 * 1e9) // 5-minute rolling reference price window (ns)
+	DefaultLULDCooldown = int64(30 * 1e9)     // 30-second halt cooldown (ns)
 )
 
 // Option configures an Engine.
