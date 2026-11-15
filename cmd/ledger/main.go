@@ -18,7 +18,7 @@ import (
 func main() {
 	d, err := app.Bootstrap("ledger-service", ":8083", app.Needs{DB: true, Kafka: true})
 	if err != nil {
-		os.Stderr.WriteString(err.Error() + "\n")
+		_, _ = os.Stderr.WriteString(err.Error() + "\n")
 		os.Exit(1)
 	}
 

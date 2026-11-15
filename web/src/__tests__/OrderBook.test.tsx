@@ -15,12 +15,13 @@ describe('OrderBook', () => {
       />
     );
 
-    expect(screen.getByText('Order Book · AAPL')).toBeDefined();
-    expect(screen.getByText('188.90')).toBeDefined();
-    expect(screen.getByText('189.10')).toBeDefined();
+    expect(screen.getByText('Central Limit Order Book (L2 Depth)')).toBeDefined();
+    expect(screen.getByText(/AAPL Price-Time Priority Book/)).toBeDefined();
+    expect(screen.getByText('$188.90')).toBeDefined();
+    expect(screen.getByText('$189.10')).toBeDefined();
     expect(screen.getByText('Spread $0.20')).toBeDefined();
 
-    fireEvent.click(screen.getByText('189.10'));
+    fireEvent.click(screen.getByText('$189.10'));
     expect(onSelect).toHaveBeenCalledWith(18910);
   });
 });

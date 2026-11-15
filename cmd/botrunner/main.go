@@ -14,7 +14,7 @@ import (
 func main() {
 	d, err := app.Bootstrap("botrunner", ":8085", app.Needs{DB: false, Kafka: false})
 	if err != nil {
-		os.Stderr.WriteString(err.Error() + "\n")
+		_, _ = os.Stderr.WriteString(err.Error() + "\n")
 		os.Exit(1)
 	}
 

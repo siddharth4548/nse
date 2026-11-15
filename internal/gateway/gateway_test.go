@@ -80,29 +80,29 @@ func TestGatewayAuthRefreshReuseRESTAndWebSocket(t *testing.T) {
 	bobTok := register("bob@example.com")
 
 	// 2. Test refresh token rotation and reuse detection (SDD section 13).
-	refreshCall := func(rt string) (*http.Response, auth.TokenPair) {
+	refreshCall := func(rt string) (int, auth.TokenPair) {
 		raw, _ := json.Marshal(map[string]string{"refresh_token": rt})
 		resp, err := http.Post(srv.URL+"/api/v1/auth/refresh", "application/json", bytes.NewReader(raw))
 		if err != nil {
 			t.Fatal(err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		var pair auth.TokenPair
 		_ = json.NewDecoder(resp.Body).Decode(&pair)
-		return resp, pair
+		return resp.StatusCode, pair
 	}
-	respRot, rotated := refreshCall(aliceTok.RefreshToken)
-	if respRot.StatusCode != http.StatusOK || rotated.AccessToken == "" {
-		t.Fatalf("expected 200 on refresh rotation, got %d", respRot.StatusCode)
+	rotStatus, rotated := refreshCall(aliceTok.RefreshToken)
+	if rotStatus != http.StatusOK || rotated.AccessToken == "" {
+		t.Fatalf("expected 200 on refresh rotation, got %d", rotStatus)
 	}
 	// Replaying the old refresh token must fail AND revoke the rotated token family!
-	respReplayOld, _ := refreshCall(aliceTok.RefreshToken)
-	if respReplayOld.StatusCode != http.StatusUnauthorized {
-		t.Fatalf("expected 401 on refresh replay, got %d", respReplayOld.StatusCode)
+	replayStatus, _ := refreshCall(aliceTok.RefreshToken)
+	if replayStatus != http.StatusUnauthorized {
+		t.Fatalf("expected 401 on refresh replay, got %d", replayStatus)
 	}
-	respAfterRevoke, _ := refreshCall(rotated.RefreshToken)
-	if respAfterRevoke.StatusCode != http.StatusUnauthorized {
-		t.Fatalf("expected family revocation to reject rotated token, got %d", respAfterRevoke.StatusCode)
+	afterRevokeStatus, _ := refreshCall(rotated.RefreshToken)
+	if afterRevokeStatus != http.StatusUnauthorized {
+		t.Fatalf("expected family revocation to reject rotated token, got %d", afterRevokeStatus)
 	}
 
 	// 3. Connect Alice over WebSocket and subscribe to book:AAPL, trades:AAPL, user.orders.
@@ -113,7 +113,7 @@ func TestGatewayAuthRefreshReuseRESTAndWebSocket(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ws dial: %v", err)
 	}
-	defer conn.CloseNow()
+	defer func() { _ = conn.CloseNow() }()
 
 	subMsg, _ := json.Marshal(ws.InboundMsg{
 		Op:       "subscribe",
@@ -205,11 +205,12 @@ func TestGatewayAuthRefreshReuseRESTAndWebSocket(t *testing.T) {
 		if err := ledgerSvc.HandleRaw(ctx, m.Topic, m.Key, m.Payload); err != nil {
 			t.Fatal(err)
 		}
-		if m.Topic == kafka.TopicOrderEvents {
+		switch m.Topic {
+		case kafka.TopicOrderEvents:
 			var oev events.OrderEvent
 			_, _ = events.Unwrap(m.Payload, &oev)
 			hub.OnOrderEvent(oev)
-		} else if m.Topic == kafka.TopicTrades {
+		case kafka.TopicTrades:
 			var tr events.TradeExecuted
 			_, _ = events.Unwrap(m.Payload, &tr)
 			hub.OnTrade(tr)
@@ -219,7 +220,7 @@ func TestGatewayAuthRefreshReuseRESTAndWebSocket(t *testing.T) {
 
 	// 5. Read WebSocket messages: Alice must receive book.delta, trade, and order.update.
 	var sawDelta, sawTrade, sawOrderUpdate bool
-	for !(sawDelta && sawTrade && sawOrderUpdate) {
+	for !sawDelta || !sawTrade || !sawOrderUpdate {
 		m := readWS()
 		switch m.Type {
 		case "book.delta":

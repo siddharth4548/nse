@@ -152,7 +152,7 @@ func (r *Runner) authCall(ctx context.Context, path, email, password string) (st
 	if err != nil {
 		return "", err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode/100 != 2 {
 		b, _ := io.ReadAll(resp.Body)
 		return "", fmt.Errorf("%s status %d: %s", path, resp.StatusCode, b)
@@ -182,7 +182,7 @@ func (r *Runner) seed(ctx context.Context, b botIdentity, cash int64, symbol str
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	return nil
 }
 
@@ -195,7 +195,7 @@ func (r *Runner) refreshInstruments(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("instruments status %d", resp.StatusCode)
 	}
@@ -269,7 +269,7 @@ func (r *Runner) placeOrder(ctx context.Context, b botIdentity, sym, side, otype
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	_, _ = io.Copy(io.Discard, resp.Body)
 	return nil
 }

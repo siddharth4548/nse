@@ -96,14 +96,15 @@ func (b *symbolBook) addLevel(side string, price, deltaQty int64, deltaCnt int) 
 	if price <= 0 {
 		return
 	}
-	if side == "BUY" {
+	switch side {
+	case "BUY":
 		b.bids[price] += deltaQty
 		b.bidCnt[price] += deltaCnt
 		if b.bids[price] <= 0 || b.bidCnt[price] <= 0 {
 			delete(b.bids, price)
 			delete(b.bidCnt, price)
 		}
-	} else if side == "SELL" {
+	case "SELL":
 		b.asks[price] += deltaQty
 		b.askCnt[price] += deltaCnt
 		if b.asks[price] <= 0 || b.askCnt[price] <= 0 {
@@ -401,7 +402,7 @@ func (h *Hub) ServeWS(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		return
 	}
-	defer conn.CloseNow()
+	defer func() { _ = conn.CloseNow() }()
 
 	c := &client{
 		userID: uid,

@@ -232,7 +232,7 @@ func runHTTPLoad(gatewayURL string, numUsers, totalOrders int) error {
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("Authorization", "Bearer "+tokens[i])
 		if r, err := cl.Do(req); err == nil {
-			r.Body.Close()
+			_ = r.Body.Close()
 		}
 	}
 
