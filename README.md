@@ -13,6 +13,22 @@ Users start with `$100,000.00` in virtual clearing margin and trade via Limit, M
 
 ---
 
+## Screenshots
+
+### Trading Terminal — OHLCV Candlestick Chart, LULD Circuit Bands & DMA Order Entry
+![Trading Terminal — Candlestick Chart and DMA Order Entry](docs/screenshots/trading-terminal-chart.jpeg)
+
+### Central Limit Order Book (L2 Depth), Exchange Trade Tape & Net Positions
+![Central Limit Order Book, Trade Tape, and Net Positions](docs/screenshots/order-book-and-positions.jpeg)
+
+### Member Leaderboard & Portfolio Analytics
+![Member Leaderboard and Portfolio Analytics](docs/screenshots/member-leaderboard.jpeg)
+
+### Grafana Exchange Health Dashboard (Prometheus Metrics)
+![Grafana Exchange Health Dashboard](docs/screenshots/grafana-dashboard.jpeg)
+
+---
+
 ## System Architecture
 
 ```mermaid
